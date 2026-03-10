@@ -1,0 +1,231 @@
+/* public/style.css: UI/UX 지침을 반영한 스타일링 */
+:root {
+    /* Color Palette */
+    --primary-color: #3b82f6; /* 신뢰감을 주는 블루 (포인트 기본) */
+    --primary-hover: #2563eb;
+    --bg-color: #f8fafc; /* 눈의 피로를 최소화하는 연한 파스텔톤 배경 */
+    --surface-color: #ffffff; /* 하얀색 카드 표면 배경 */
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    
+    /* Layout & Shadow */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    --border-radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* 모던 산세리프 폰트 Noto Sans KR 적용 */
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+}
+
+.container {
+    max-width: 800px; /* 읽기 편안한 최대 너비 적용 */
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* 박스/카드 기본 레이아웃 */
+.card {
+    background: var(--surface-color);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+    transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    color: var(--text-primary);
+}
+
+/* 탭 형태의 버튼 그룹 (학력 수준 선택기) */
+.level-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.level-selector input[type="radio"] {
+    display: none;
+}
+
+.level-btn {
+    flex: 1; /* 가용 공간을 균등 분배 */
+    text-align: center;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+/* 선택(Checked) 상태일 때 시각적 강조 */
+.level-selector input[type="radio"]:checked + .level-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.25);
+}
+
+.level-btn:hover {
+    background-color: #e2e8f0;
+}
+
+.level-selector input[type="radio"]:checked + .level-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* 수식 입력 Textarea */
+textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    resize: vertical; /* 세로 늘리기만 허용 */
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* 액션 유도 Primary 버튼 */
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.submit-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.submit-btn:active {
+    transform: scale(0.98); /* 클릭 시 살짝 들어가는 효과 */
+}
+
+/* 로딩 등 비활성 상태 */
+.submit-btn:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 로딩 스피너 애니메이션 (Micro-interactions) */
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 컴포넌트 숨김 유틸리티 */
+.class-hidden {
+    display: none !important;
+}
+
+/* 결과 출력부 (각각 분리된 카드) */
+.result-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result-card h3 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--bg-color);
+    padding-bottom: 0.5rem;
+    font-size: 1.25rem;
+}
+
+/* 카드 성격별 타이틀 색상 강조 */
+.result-card.result-primary h3 { color: #10b981; } /* 초록색: 결과 */
+.result-card.concept-card h3 { color: #8b5cf6; } /* 보라색: 개념 */
+.result-card.explanation-card h3 { color: #f59e0b; } /* 주황색: 풀이 */
+.result-card.similar-card h3 { color: #ef4444; } /* 빨간색: 유사 문제 */
+
+.math-content {
+    color: var(--text-primary);
+    line-height: 1.8;
+    white-space: pre-wrap; /* 줄바꿈 유지 */
+}
+
+/* 반응형 (Responsive Web) 디바이스 분기 */
+@media (max-width: 600px) {
+    .level-btn {
+        flex: 1 1 45%; /* 모바일에서 2줄 격자로 변환 */
+    }
+}
